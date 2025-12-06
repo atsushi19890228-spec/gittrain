@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>業務習得チェックアプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>業務習得チェックリスト</h1>
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progress-text">0 / 71 完了</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="業務名で検索...">
+            </div>
+            <div class="filter-box">
+                <select id="frequency-filter">
+                    <option value="">すべての頻度</option>
+                    <option value="毎日">毎日</option>
+                    <option value="週次">週次</option>
+                    <option value="月次">月次</option>
+                    <option value="月2回">月2回</option>
+                    <option value="随時">随時</option>
+                    <option value="年1回">年1回</option>
+                    <option value="半期">半期</option>
+                    <option value="四半期">四半期</option>
+                </select>
+                <select id="status-filter">
+                    <option value="">すべての状態</option>
+                    <option value="completed">習得済み</option>
+                    <option value="incomplete">未習得</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button id="reset-btn" class="btn btn-secondary">チェックをリセット</button>
+                <button id="export-btn" class="btn btn-primary">進捗をエクスポート</button>
+            </div>
+        </div>
+
+        <div class="task-list" id="task-list">
+            <!-- タスクがJavaScriptで動的に生成されます -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

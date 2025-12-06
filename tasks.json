@@ -1,0 +1,712 @@
+[
+  {
+    "id": 1,
+    "name": "巡店",
+    "description": "店舗の巡回・巡店シート入力、店舗設備・在庫確認",
+    "frequency": "週次",
+    "tools": "巡店シート",
+    "approver": "定例",
+    "storage": "https://docs.google.com/spreadsheets/d/1Xel9xLygpfOXuQGQh0bU8t67Yx0AYW3L/edit?gid=1971819498#gid=1971819498",
+    "notes": ""
+  },
+  {
+    "id": 2,
+    "name": "日報確認",
+    "description": "各店舗の日報確認、異常・報告内容チェック",
+    "frequency": "週次",
+    "tools": "各店日報",
+    "approver": "定例",
+    "storage": "",
+    "notes": "問題箇所は要報告"
+  },
+  {
+    "id": 3,
+    "name": "集金",
+    "description": "各店舗の売上金回収（セキュリティポスト）・本社保管",
+    "frequency": "月2回（15日・月末）",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 4,
+    "name": "売上金管理",
+    "description": "回収した売上金の集計・納金処理",
+    "frequency": "月2回（15日・月末）",
+    "tools": "売上管理シート",
+    "approver": "ー",
+    "storage": "",
+    "notes": "金額誤差がないか必ず確認"
+  },
+  {
+    "id": 5,
+    "name": "勤怠修正",
+    "description": "勤怠データの修正申請承認、誤打修正",
+    "frequency": "月次",
+    "tools": "King of Time",
+    "approver": "ー",
+    "storage": "",
+    "notes": "修正漏れがないか必ず確認"
+  },
+  {
+    "id": 6,
+    "name": "勤怠表作成",
+    "description": "月次勤怠集計表の作成",
+    "frequency": "月次",
+    "tools": "Excel／アルバイト勤怠",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 7,
+    "name": "交通費計算",
+    "description": "交通費の申請承認",
+    "frequency": "月次",
+    "tools": "Excel／交通費申請書",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "申請期限遵守"
+  },
+  {
+    "id": 8,
+    "name": "有給付与/計算",
+    "description": "年次有給付与日数計算、残日数管理",
+    "frequency": "月次",
+    "tools": "勤怠管理システム",
+    "approver": "増村さん",
+    "storage": "https://drive.google.com/drive/u/0/folders/1KSSxbnyETO-T_a5gInBuxAImct2QPPBC",
+    "notes": "法定日数・前年度繰越確認"
+  },
+  {
+    "id": 9,
+    "name": "年末調整",
+    "description": "年末調整書類回収・提出",
+    "frequency": "年1回（11月〜12月）",
+    "tools": "ー",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": "従業員書類の期限厳守"
+  },
+  {
+    "id": 10,
+    "name": "面接",
+    "description": "応募者対応・面接日程調整",
+    "frequency": "随時",
+    "tools": "Jobギア",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 11,
+    "name": "入社手続き",
+    "description": "契約書作成、書類回収、初期研修案内",
+    "frequency": "随時",
+    "tools": "Excel／入社手続き書類",
+    "approver": "横田さん",
+    "storage": "https://drive.google.com/drive/u/0/folders/1u58O1usb8oDOw2LS_nB2iXwNcir37PlZ",
+    "notes": "必要書類の漏れ防止"
+  },
+  {
+    "id": 12,
+    "name": "社会保険加入",
+    "description": "健康保険・厚生年金の加入手続き依頼",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": "提出期限遵守"
+  },
+  {
+    "id": 13,
+    "name": "緊急連絡先更新",
+    "description": "従業員緊急連絡先の更新",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 14,
+    "name": "退職手続き",
+    "description": "退職受理、退職手続き・書類郵送",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": "退職日調整必須"
+  },
+  {
+    "id": 15,
+    "name": "社会保険脱退",
+    "description": "健康保険・厚生年金の脱退手続き依頼・書類郵送",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": "脱退日正確入力"
+  },
+  {
+    "id": 16,
+    "name": "契約更新/クラウドサイン",
+    "description": "契約書更新・署名依頼",
+    "frequency": "随時",
+    "tools": "クラウドサイン",
+    "approver": "増村さん",
+    "storage": "https://www.cloudsign.jp/login",
+    "notes": "更新期限に注意"
+  },
+  {
+    "id": 17,
+    "name": "健康診断受診確認",
+    "description": "従業員の健康診断案内・受診状況確認",
+    "frequency": "年1回",
+    "tools": "ー",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": "未受診者フォロー必須"
+  },
+  {
+    "id": 18,
+    "name": "FMアカウント作成",
+    "description": "従業員のFMアカウント作成",
+    "frequency": "随時",
+    "tools": "FM",
+    "approver": "ー",
+    "storage": "https://docs.google.com/spreadsheets/d/1NPJA-vFX7X_s8d7STyKM-PHprZlHLTF4u6iiZFJYZ50/edit#gid=0",
+    "notes": ""
+  },
+  {
+    "id": 19,
+    "name": "FMメニュー管理",
+    "description": "メニュー更新・修正",
+    "frequency": "随時",
+    "tools": "FM",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 20,
+    "name": "FM土日祝設定",
+    "description": "土日祝の設定",
+    "frequency": "随時",
+    "tools": "FM",
+    "approver": "ー",
+    "storage": "",
+    "notes": "休日設定漏れ注意"
+  },
+  {
+    "id": 21,
+    "name": "FM再起動",
+    "description": "システム不具合時の再起動対応",
+    "frequency": "随時",
+    "tools": "リモートデスクトップ接続",
+    "approver": "ー",
+    "storage": "",
+    "notes": "再起動後動作確認必須"
+  },
+  {
+    "id": 22,
+    "name": "FM情報検索・取り消し",
+    "description": "不具合時の入店履歴取り消し・データ検索",
+    "frequency": "随時",
+    "tools": "AQL MkII",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 23,
+    "name": "早番待機/報告確認",
+    "description": "早番出勤者の出勤確認・緊急対応",
+    "frequency": "随時",
+    "tools": "スタッフシフト表",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 24,
+    "name": "シフト関連",
+    "description": "シフト作成・展開・待機スタッフ確保",
+    "frequency": "月2回（10日・20日）",
+    "tools": "スタッフシフト表",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 25,
+    "name": "総合窓口電話/メール対応",
+    "description": "問い合わせ対応・依頼",
+    "frequency": "毎日",
+    "tools": "メール／電話",
+    "approver": "ー",
+    "storage": "https://docs.google.com/presentation/d/1q26fZn6gwi2bCVYI1wuQLRY9f7TDinMa0MdDbpolFNo/edit#slide=id.p2",
+    "notes": ""
+  },
+  {
+    "id": 26,
+    "name": "法人明細作成",
+    "description": "法人顧客向け明細作成",
+    "frequency": "月次",
+    "tools": "Excel",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 27,
+    "name": "法人アプリ/カード発行",
+    "description": "法人向けアプリ・カード発行手続き",
+    "frequency": "随時",
+    "tools": "法人管理画面",
+    "approver": "ー",
+    "storage": "https://appcorp.basispoint.tokyo/admin/signin",
+    "notes": "発行ミス注意"
+  },
+  {
+    "id": 28,
+    "name": "法人月額会費入力",
+    "description": "月額契約法人のFM入力",
+    "frequency": "月次",
+    "tools": "FM",
+    "approver": "ー",
+    "storage": "",
+    "notes": "入力漏れ注意"
+  },
+  {
+    "id": 29,
+    "name": "法人請求書発行",
+    "description": "請求書作成・送付",
+    "frequency": "月次",
+    "tools": "マネーフォワード請求書",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "金額確認必須"
+  },
+  {
+    "id": 30,
+    "name": "外部法人請求書",
+    "description": "外部サイト等の請求書作成・送付",
+    "frequency": "月次",
+    "tools": "マネーフォワード請求書",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "支払期限記載"
+  },
+  {
+    "id": 31,
+    "name": "請求書特別対応者",
+    "description": "特別対応請求書作成・修正",
+    "frequency": "随時",
+    "tools": "マネーフォワード請求書",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "月初対応必須"
+  },
+  {
+    "id": 32,
+    "name": "法人ロボペイ請求",
+    "description": "ロボペイ請求額・決済日設定",
+    "frequency": "月次",
+    "tools": "ロボペイ",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "入金確認"
+  },
+  {
+    "id": 33,
+    "name": "法人支払い明細書作成",
+    "description": "支払い明細書作成",
+    "frequency": "月次",
+    "tools": "Excel",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "記載漏れ防止"
+  },
+  {
+    "id": 34,
+    "name": "支払明細書特別対応者",
+    "description": "特別対応支払明細書作成・修正",
+    "frequency": "随時",
+    "tools": "Excel",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "月初対応必須"
+  },
+  {
+    "id": 35,
+    "name": "入金確認",
+    "description": "法人利用料・キャンセル料の入金確認",
+    "frequency": "随時",
+    "tools": "通帳",
+    "approver": "中野さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 36,
+    "name": "テレコム",
+    "description": "テレコム決済確認",
+    "frequency": "月次",
+    "tools": "テレコム",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 37,
+    "name": "ロボペイ管理",
+    "description": "ロボペイの課金設定",
+    "frequency": "随時",
+    "tools": "ロボペイ",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 38,
+    "name": "ロボペイ新規作成",
+    "description": "新規決済アイテム作成",
+    "frequency": "随時",
+    "tools": "ロボペイ",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 39,
+    "name": "クレカ情報変更",
+    "description": "クレカ情報変更対応",
+    "frequency": "随時",
+    "tools": "ロボペイ",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 40,
+    "name": "キャンペーン展開",
+    "description": "キャンペーンの展開・シート更新",
+    "frequency": "随時",
+    "tools": "ChatWork",
+    "approver": "ー",
+    "storage": "https://docs.google.com/spreadsheets/d/1N2j4ZuQbC9pj8fzUWMvxF0cls76YribmcPpFhiCfiXI/edit",
+    "notes": ""
+  },
+  {
+    "id": 41,
+    "name": "STORESページ作成/編集/連携",
+    "description": "商品情報・店舗情報の更新、ページ作成、予約カレンダー連携",
+    "frequency": "随時",
+    "tools": "STORES",
+    "approver": "ー",
+    "storage": "",
+    "notes": "情報更新漏れ防止、連携チェック必須"
+  },
+  {
+    "id": 42,
+    "name": "会議室外部サイトページ作成/編集/連携",
+    "description": "会議室予約ページ作成・編集、予約カレンダー連携",
+    "frequency": "随時",
+    "tools": "外部予約サイト",
+    "approver": "ー",
+    "storage": "",
+    "notes": "予約情報の反映確認"
+  },
+  {
+    "id": 43,
+    "name": "Dropinページ作成/編集/連携",
+    "description": "Dropinプラットフォームでのページ作成・更新、外部連携確認",
+    "frequency": "随時",
+    "tools": "Dropinn管理画面",
+    "approver": "ー",
+    "storage": "",
+    "notes": "予約情報・料金情報の確認必須"
+  },
+  {
+    "id": 44,
+    "name": "Googleフォーム編集",
+    "description": "Googleフォームの作成・修正",
+    "frequency": "随時",
+    "tools": "Googleフォーム",
+    "approver": "IT/Web",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 45,
+    "name": "ブログ投稿",
+    "description": "ブログ記事作成・投稿",
+    "frequency": "随時",
+    "tools": "WordPress",
+    "approver": "IT/Web",
+    "storage": "",
+    "notes": "公開前チェック必須"
+  },
+  {
+    "id": 46,
+    "name": "掲載記事の修正",
+    "description": "ブログ記事修正依頼・フォーム送信",
+    "frequency": "随時",
+    "tools": "WordPress",
+    "approver": "IT/Web",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 47,
+    "name": "POP入稿作業",
+    "description": "店舗POP入稿依頼",
+    "frequency": "随時",
+    "tools": "スピードプリント／プリントパック",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": "サイズ・内容確認"
+  },
+  {
+    "id": 48,
+    "name": "SNS投稿作成",
+    "description": "投稿内容作成",
+    "frequency": "随時",
+    "tools": "Canva",
+    "approver": "勝山さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 49,
+    "name": "SNS投稿",
+    "description": "SNS投稿実施",
+    "frequency": "随時",
+    "tools": "Instagram／X／TikTok",
+    "approver": "勝山さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 50,
+    "name": "Googleビジネスプロフィール",
+    "description": "情報更新・管理",
+    "frequency": "随時",
+    "tools": "Googleビジネス",
+    "approver": "IT/Web",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 51,
+    "name": "五反田店ライト交換",
+    "description": "電源ソケット・ダウンライト交換",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 52,
+    "name": "吉祥寺店売上報告",
+    "description": "月額会員集計・報告",
+    "frequency": "月次",
+    "tools": "Excel",
+    "approver": "ー",
+    "storage": "https://docs.google.com/presentation/d/11hzoth_-XdcXv2psacMhbhKtjpJ6A66UCInrdzC3Mt4/edit?slide=id.p#slide=id.p",
+    "notes": ""
+  },
+  {
+    "id": 53,
+    "name": "吉祥寺店月次目標設定",
+    "description": "売上目標の設定・報告",
+    "frequency": "四半期",
+    "tools": "アシストサークル",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 54,
+    "name": "吉祥寺店ランドオーナー対応",
+    "description": "マルイ事務所とのやり取り",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 55,
+    "name": "名古屋店面接対応",
+    "description": "面接日程調整・実施依頼",
+    "frequency": "随時",
+    "tools": "Jobギア",
+    "approver": "佐々さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 56,
+    "name": "名古屋店入社手続き対応",
+    "description": "契約書作成・書類回収",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "佐々さん",
+    "storage": "",
+    "notes": "書類漏れ防止"
+  },
+  {
+    "id": 57,
+    "name": "新規PC設定",
+    "description": "新規PCのアカウント作成、ブラウザ設定",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": "https://aichi-pcclinic.jp/blog/20240322-1330/"
+  },
+  {
+    "id": 58,
+    "name": "Wi-Fi初期化",
+    "description": "Wi-Fi機器の初期化・接続確認",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": "https://www.tp-link.com/jp/support/faq/497/"
+  },
+  {
+    "id": 59,
+    "name": "SSID変更",
+    "description": "SSIDの変更・中継器の設定",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": "https://www.tp-link.com/jp/support/faq/497/"
+  },
+  {
+    "id": 60,
+    "name": "西新宿店清掃/防犯対応",
+    "description": "清掃確認・防犯カメラ設定",
+    "frequency": "週次",
+    "tools": "スプレッドシート",
+    "approver": "ー",
+    "storage": "https://docs.google.com/spreadsheets/d/1NB2ZTIh8YoXb3Sus4-lui8-H5r2gXJSTow5NH1MrNLs/edit?gid=1709744959#gid=1709744959",
+    "notes": ""
+  },
+  {
+    "id": 61,
+    "name": "西新宿店郵便物転送対応",
+    "description": "郵便物受取・転送",
+    "frequency": "随時",
+    "tools": "スプレッドシート",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 62,
+    "name": "西新宿ゴミ袋購入",
+    "description": "ゴミ袋のメール発注",
+    "frequency": "随時",
+    "tools": "Excel",
+    "approver": "ヨシヤコーポレーション",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 63,
+    "name": "西新宿有線LAN",
+    "description": "モジュラージャックの取り付け・LAN接続確認",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "https://docs.google.com/presentation/d/19e6Xfy8v62IjFNi9o74EzDdLiykcYgnziiHfRCwdINU/edit",
+    "notes": ""
+  },
+  {
+    "id": 64,
+    "name": "西新宿電話線",
+    "description": "電話線の取り付け",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 65,
+    "name": "登記書類/面談対応",
+    "description": "登記書類の案内・面談対応",
+    "frequency": "随時",
+    "tools": "ー",
+    "approver": "ー",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 66,
+    "name": "お試しインセンティブ集計",
+    "description": "インセンティブ該当者の集計・付与",
+    "frequency": "半期",
+    "tools": "スプレッドシート",
+    "approver": "増村さん",
+    "storage": "https://docs.google.com/spreadsheets/d/1avdloiPbPk0CAMs00depvyFrzLbYgbdVW3gnnN_99UI/edit?gid=0#gid=0",
+    "notes": ""
+  },
+  {
+    "id": 67,
+    "name": "シフト/予約確認",
+    "description": "Labのシフト依頼・予約対応者確認",
+    "frequency": "週次",
+    "tools": "Googleカレンダー",
+    "approver": "奥村さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 68,
+    "name": "交通費申請（自分）",
+    "description": "交通費申請",
+    "frequency": "月次",
+    "tools": "マネーフォワード経費",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 69,
+    "name": "定期券申請（自分）",
+    "description": "定期券申請",
+    "frequency": "随時",
+    "tools": "マネーフォワード経費",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 70,
+    "name": "小口金申請（自分）",
+    "description": "小口金申請",
+    "frequency": "随時",
+    "tools": "マネーフォワード経費",
+    "approver": "横田さん",
+    "storage": "",
+    "notes": ""
+  },
+  {
+    "id": 71,
+    "name": "シフト作成（自分）",
+    "description": "シフト作成・報告",
+    "frequency": "月次",
+    "tools": "Excel",
+    "approver": "増村さん",
+    "storage": "",
+    "notes": ""
+  }
+]
