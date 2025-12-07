@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>業務習得度管理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            overflow: visible;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .summary h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .category {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .category h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+
+        .category h2::before {
+            content: '📚';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .skill-item {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .skill-percentage {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            transition: width 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .skill-description {
+            margin-top: 10px;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status-beginner {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .status-intermediate {
+            background: #ffd93d;
+            color: #333;
+        }
+
+        .status-advanced {
+            background: #6bcf7f;
+            color: white;
+        }
+
+        .status-expert {
+            background: #667eea;
+            color: white;
+        }
+
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .legend h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .skill-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 業務習得度管理システム</h1>
+
+        <div class="summary">
+            <h2>全体サマリー</h2>
+            <div class="summary-stats">
+                <div class="stat-card">
+                    <h3>総合習得度</h3>
+                    <div class="value">72%</div>
+                </div>
+                <div class="stat-card">
+                    <h3>習得済みスキル</h3>
+                    <div class="value">12/18</div>
+                </div>
+                <div class="stat-card">
+                    <h3>学習中スキル</h3>
+                    <div class="value">6</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>基礎業務スキル</h2>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">メール対応</span>
+                    <span class="skill-percentage">95%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 95%;"></div>
+                </div>
+                <div class="skill-description">
+                    ビジネスメールの作成、返信、CC/BCCの適切な使用が可能
+                </div>
+                <span class="status-badge status-expert">エキスパート</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">文書作成（Word/Excel）</span>
+                    <span class="skill-percentage">85%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%;"></div>
+                </div>
+                <div class="skill-description">
+                    報告書、提案書、データ集計の作成が可能
+                </div>
+                <span class="status-badge status-advanced">上級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">スケジュール管理</span>
+                    <span class="skill-percentage">80%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                </div>
+                <div class="skill-description">
+                    カレンダー管理、会議調整、タスク優先順位付けが可能
+                </div>
+                <span class="status-badge status-advanced">上級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">電話応対</span>
+                    <span class="skill-percentage">70%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 70%;"></div>
+                </div>
+                <div class="skill-description">
+                    基本的な電話応対、取り次ぎ、クレーム対応の初期対応が可能
+                </div>
+                <span class="status-badge status-intermediate">中級</span>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>専門業務スキル</h2>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">プロジェクト管理</span>
+                    <span class="skill-percentage">75%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="skill-description">
+                    プロジェクト計画立案、進捗管理、リスク管理が可能
+                </div>
+                <span class="status-badge status-advanced">上級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">データ分析</span>
+                    <span class="skill-percentage">65%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <div class="skill-description">
+                    Excel関数、ピボットテーブル、基本的なデータ可視化が可能
+                </div>
+                <span class="status-badge status-intermediate">中級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">プレゼンテーション</span>
+                    <span class="skill-percentage">60%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+                <div class="skill-description">
+                    資料作成、発表、質疑応答の基本が可能
+                </div>
+                <span class="status-badge status-intermediate">中級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">予算管理</span>
+                    <span class="skill-percentage">55%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 55%;"></div>
+                </div>
+                <div class="skill-description">
+                    予算策定、実績管理、差異分析の基本が可能
+                </div>
+                <span class="status-badge status-intermediate">中級</span>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>コミュニケーションスキル</h2>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">チーム内コミュニケーション</span>
+                    <span class="skill-percentage">85%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%;"></div>
+                </div>
+                <div class="skill-description">
+                    報連相の徹底、チーム内情報共有がスムーズに実施可能
+                </div>
+                <span class="status-badge status-advanced">上級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">顧客対応</span>
+                    <span class="skill-percentage">70%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 70%;"></div>
+                </div>
+                <div class="skill-description">
+                    基本的な顧客ニーズのヒアリング、提案が可能
+                </div>
+                <span class="status-badge status-intermediate">中級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">会議ファシリテーション</span>
+                    <span class="skill-percentage">50%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%;"></div>
+                </div>
+                <div class="skill-description">
+                    会議の進行、議事録作成、アクションアイテムの管理学習中
+                </div>
+                <span class="status-badge status-beginner">初級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">交渉力</span>
+                    <span class="skill-percentage">45%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 45%;"></div>
+                </div>
+                <div class="skill-description">
+                    基本的な交渉手法を学習中、実践経験を積み重ね中
+                </div>
+                <span class="status-badge status-beginner">初級</span>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>IT・システムスキル</h2>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">業務システム操作</span>
+                    <span class="skill-percentage">90%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 90%;"></div>
+                </div>
+                <div class="skill-description">
+                    社内業務システムの操作、データ入力・抽出が熟練レベル
+                </div>
+                <span class="status-badge status-expert">エキスパート</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Web会議ツール</span>
+                    <span class="skill-percentage">80%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                </div>
+                <div class="skill-description">
+                    Zoom、Teams等の操作、画面共有、録画機能の活用が可能
+                </div>
+                <span class="status-badge status-advanced">上級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">クラウドストレージ</span>
+                    <span class="skill-percentage">75%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="skill-description">
+                    Google Drive、OneDriveでのファイル共有、権限管理が可能
+                </div>
+                <span class="status-badge status-advanced">上級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">基本的なプログラミング</span>
+                    <span class="skill-percentage">40%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%;"></div>
+                </div>
+                <div class="skill-description">
+                    Excel VBA、Python基礎を学習中、簡単な自動化スクリプト作成
+                </div>
+                <span class="status-badge status-beginner">初級</span>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>業界知識</h2>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">業界動向理解</span>
+                    <span class="skill-percentage">65%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <div class="skill-description">
+                    業界トレンド、競合分析、市場動向の基本的な理解がある
+                </div>
+                <span class="status-badge status-intermediate">中級</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">法規制・コンプライアンス</span>
+                    <span class="skill-percentage">60%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+                <div class="skill-description">
+                    関連法規、社内規定の理解、コンプライアンス意識がある
+                </div>
+                <span class="status-badge status-intermediate">中級</span>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>習得度レベルの説明</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="status-badge status-beginner">初級</span>
+                    <span>0-50%: 基礎学習中、サポートが必要</span>
+                </div>
+                <div class="legend-item">
+                    <span class="status-badge status-intermediate">中級</span>
+                    <span>51-70%: 基本業務を独力で実施可能</span>
+                </div>
+                <div class="legend-item">
+                    <span class="status-badge status-advanced">上級</span>
+                    <span>71-89%: 応用レベルの業務が可能</span>
+                </div>
+                <div class="legend-item">
+                    <span class="status-badge status-expert">エキスパート</span>
+                    <span>90-100%: 他者への指導が可能</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>最終更新日: 2025年12月7日</p>
+            <p>定期的に自己評価を実施し、スキルアップを目指しましょう！</p>
+        </footer>
+    </div>
+
+    <script>
+        // ページ読み込み時にアニメーション効果を追加
+        window.addEventListener('load', function() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach((bar, index) => {
+                setTimeout(() => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                }, index * 100);
+            });
+        });
+
+        // スキルアイテムをクリックすると詳細情報を表示（拡張可能）
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.backgroundColor = '#f0f0f0';
+                setTimeout(() => {
+                    this.style.backgroundColor = 'white';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
