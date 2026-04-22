@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BASISPOINT FAQ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">BP</span>
+        <div class="brand-text">
+          <h1>BASISPOINT</h1>
+          <p>FAQ Knowledge Base</p>
+        </div>
+      </div>
+      <nav class="header-actions">
+        <button id="btn-export" class="btn btn-ghost" type="button">エクスポート</button>
+        <label class="btn btn-ghost" for="file-import">インポート</label>
+        <input id="file-import" type="file" accept="application/json" hidden />
+        <button id="btn-new" class="btn btn-primary" type="button">＋ 新規FAQ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="toolbar">
+      <div class="search-wrap">
+        <input
+          id="search"
+          type="search"
+          class="input search-input"
+          placeholder="キーワードで検索（質問・回答・タグ）"
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-wrap">
+        <select id="category-filter" class="input select">
+          <option value="">すべてのカテゴリ</option>
+        </select>
+        <select id="sort" class="input select">
+          <option value="updated_desc">更新日（新しい順）</option>
+          <option value="updated_asc">更新日（古い順）</option>
+          <option value="created_desc">作成日（新しい順）</option>
+          <option value="question_asc">質問（昇順）</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-label">登録FAQ数</span>
+        <span id="stat-total" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">カテゴリ数</span>
+        <span id="stat-categories" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">表示中</span>
+        <span id="stat-visible" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <section id="faq-list" class="faq-list" aria-live="polite"></section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <h2>まだFAQがありません</h2>
+      <p>「＋ 新規FAQ」からBASISPOINTに関するよくある質問を登録しましょう。</p>
+      <button id="btn-empty-new" class="btn btn-primary" type="button">最初のFAQを追加</button>
+    </section>
+  </main>
+
+  <dialog id="faq-dialog" class="dialog">
+    <form id="faq-form" method="dialog" class="dialog-form">
+      <header class="dialog-header">
+        <h2 id="dialog-title">新規FAQ</h2>
+        <button type="button" class="icon-btn" data-close aria-label="閉じる">×</button>
+      </header>
+      <div class="dialog-body">
+        <label class="field">
+          <span class="field-label">質問 <em>必須</em></span>
+          <input name="question" class="input" required maxlength="200" placeholder="例: BASISPOINTの利用料金は？" />
+        </label>
+        <label class="field">
+          <span class="field-label">回答 <em>必須</em></span>
+          <textarea name="answer" class="input textarea" required rows="6" placeholder="回答を入力"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">カテゴリ</span>
+            <input name="category" class="input" list="category-list" placeholder="例: 料金 / 契約 / 運用" />
+            <datalist id="category-list"></datalist>
+          </label>
+          <label class="field">
+            <span class="field-label">タグ（カンマ区切り）</span>
+            <input name="tags" class="input" placeholder="例: 支払い, 請求書" />
+          </label>
+        </div>
+      </div>
+      <footer class="dialog-footer">
+        <button type="button" class="btn btn-ghost" data-close>キャンセル</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; BASISPOINT FAQ Knowledge Base</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
